@@ -413,7 +413,19 @@
       const`：不修改类成员
 
 
+22. 函数指针强制转换成长整数，为什么非要转两次 
 
+      (uint32_t)(size_t)process_functions[i]
+
+      
+      因为这涉及到 C/C++ 里指针和整数的“摩擦”：
+
+      process_functions[i]：这是一个函数指针（指向某个具体任务的执行函数，比如 event_queue_start_tx_process）。
+
+      (size_t)：C/C++ 标准规定，要把指针转成整数，最安全是先转成 size_t。因size_t大小和当前CPU架构的地址总线宽度一样（在nRF52这种32位芯片上，size_t就是32 位）
+
+      (uint32_t)：底层那个 TRACE_WITH_ARGS_2 日志系统太死板，它的第二个参数要求必须是严格的 32 位无符号整数。
+                 为了跨平台兼容（万一以后代码挪到 64 位芯片上），经过一层 size_t 保护后，再削成 uint32_t 塞进去
 
 
 
