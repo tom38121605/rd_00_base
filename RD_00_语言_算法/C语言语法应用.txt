@@ -1,5 +1,11 @@
 
 
+0.  u8的高低字节，组成u32变量
+
+   uint8_t iwritehead[2]={0};
+   uint32_t iwritelen = 0;
+   iwritelen = (uint32_t)iwritehead[3] << 8 | iwritehead[2];
+
 1. C语言宏定义后面的UL等
 
    U表示unsigned无符号，例如100U表示这是一个无符号整数。
